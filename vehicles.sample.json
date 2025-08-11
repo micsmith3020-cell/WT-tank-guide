@@ -1,0 +1,152 @@
+[
+  {
+    "id": "us_m1",
+    "name": "M1 Abrams",
+    "nation": "USA",
+    "type": "Main Battle Tank",
+    "rank": "VII",
+    "br": {
+      "AB": 10.7,
+      "RB": 10.7,
+      "SB": 10.7
+    },
+    "wiki": "https://wiki.warthunder.com/M1_Abrams",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Composite armour, 105 mm M68 gun, strong mobility. Protect the LFP. (Placeholder text.)"
+  },
+  {
+    "id": "de_leo2a4",
+    "name": "Leopard 2A4",
+    "nation": "Germany",
+    "type": "Main Battle Tank",
+    "rank": "VII",
+    "br": {
+      "AB": 10.0,
+      "RB": 10.0,
+      "SB": 10.0
+    },
+    "wiki": "https://wiki.warthunder.com/Leopard_2A4",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Great gun handling and mobility; beware turret cheeks. (Placeholder text.)"
+  },
+  {
+    "id": "ru_t80u",
+    "name": "T-80U",
+    "nation": "USSR",
+    "type": "Main Battle Tank",
+    "rank": "VII",
+    "br": {
+      "AB": 10.7,
+      "RB": 10.7,
+      "SB": 10.7
+    },
+    "wiki": "https://wiki.warthunder.com/T-80U",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Kontakt-5, good acceleration; careful peek angles. (Placeholder text.)"
+  },
+  {
+    "id": "uk_challenger2",
+    "name": "Challenger 2",
+    "nation": "Britain",
+    "type": "Main Battle Tank",
+    "rank": "VII",
+    "br": {
+      "AB": 11.0,
+      "RB": 11.0,
+      "SB": 11.0
+    },
+    "wiki": "https://wiki.warthunder.com/Challenger_2",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Excellent turret stabilisation; watch LFP and sides. (Placeholder text.)"
+  },
+  {
+    "id": "jp_type90",
+    "name": "Type 90",
+    "nation": "Japan",
+    "type": "Main Battle Tank",
+    "rank": "VII",
+    "br": {
+      "AB": 11.0,
+      "RB": 11.0,
+      "SB": 11.0
+    },
+    "wiki": "https://wiki.warthunder.com/Type_90",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Autoloader; fast, great gun depression; fragile side armour. (Placeholder text.)"
+  },
+  {
+    "id": "us_m4a3e2",
+    "name": "M4A3E2 Jumbo",
+    "nation": "USA",
+    "type": "Heavy Tank",
+    "rank": "III",
+    "br": {
+      "AB": 5.3,
+      "RB": 5.3,
+      "SB": 5.3
+    },
+    "wiki": "https://wiki.warthunder.com/M4A3E2",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Strong frontal armour; slow; flank-vulnerable. (Placeholder text.)"
+  },
+  {
+    "id": "de_panther_d",
+    "name": "Panther D",
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "rank": "IV",
+    "br": {
+      "AB": 5.3,
+      "RB": 5.3,
+      "SB": 5.3
+    },
+    "wiki": "https://wiki.warthunder.com/Panther_D",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Excellent long-range gun; weak turret sides. (Placeholder text.)"
+  },
+  {
+    "id": "ru_t34_85",
+    "name": "T-34-85",
+    "nation": "USSR",
+    "type": "Medium Tank",
+    "rank": "III",
+    "br": {
+      "AB": 5.3,
+      "RB": 5.3,
+      "SB": 5.3
+    },
+    "wiki": "https://wiki.warthunder.com/T-34-85_(D-5T)",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Fast reload; angle hull; decent mobility. (Placeholder text.)"
+  },
+  {
+    "id": "uk_centurion_mk3",
+    "name": "Centurion Mk 3",
+    "nation": "Britain",
+    "type": "Medium Tank",
+    "rank": "V",
+    "br": {
+      "AB": 6.7,
+      "RB": 6.7,
+      "SB": 6.7
+    },
+    "wiki": "https://wiki.warthunder.com/Centurion_Mk_3",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Stabiliser advantage; hull-down when possible. (Placeholder text.)"
+  },
+  {
+    "id": "jp_chi_to",
+    "name": "Chi-To Late",
+    "nation": "Japan",
+    "type": "Medium Tank",
+    "rank": "III",
+    "br": {
+      "AB": 4.7,
+      "RB": 4.7,
+      "SB": 4.7
+    },
+    "wiki": "https://wiki.warthunder.com/Type_4_Chi-To_late",
+    "img": "assets/xray_placeholder.png",
+    "notes": "Good gun & pen; mindful of hull armour. (Placeholder text.)"
+  }
+]

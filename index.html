@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WT Tank Guide — Preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e1420">
+</head>
+<body>
+<header class="topbar">
+  <h1>War Thunder Tank Guide — Preview</h1>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by name…" aria-label="Search by name">
+    <select id="nation" aria-label="Nation filter">
+      <option value="All">All nations</option>
+    </select>
+    <select id="type" aria-label="Type filter">
+      <option value="All">All types</option>
+      <option>Main Battle Tank</option><option>Medium Tank</option><option>Heavy Tank</option>
+      <option>Light Tank</option><option>Tank Destroyer</option><option>SPAA</option>
+    </select>
+    <label class="range">BR ≤ <input id="brmax" type="number" min="1.0" max="13.0" step="0.3" value="13.0"></label>
+    <button id="dark" class="ghost" title="Toggle dark mode">Dark</button>
+  </div>
+</header>
+
+<main>
+  <section id="grid" class="grid" aria-live="polite"></section>
+</main>
+
+<!-- Quick Info Modal -->
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="vName" hidden>
+  <button id="closeSheet" class="close" aria-label="Close">×</button>
+  <header class="sheet-head">
+    <div>
+      <h2 id="vName">Tank</h2>
+      <div class="tags">
+        <span id="vNation" class="tag"></span>
+        <span id="vType" class="tag"></span>
+        <span id="vRank" class="tag"></span>
+      </div>
+    </div>
+    <div class="br-badge" id="vBR">RB 0.0</div>
+  </header>
+
+  <nav class="sheet-nav">
+    <button id="prevBtn" class="ghost">← Prev</button>
+    <button id="nextBtn" class="ghost">Next →</button>
+    <button id="backBtn" class="ghost">Back to list</button>
+    <a id="wikiBtn" class="ghost" target="_blank" rel="noopener">Open Wiki</a>
+    <button id="copyBtn" class="ghost">Copy link</button>
+  </nav>
+
+  <div class="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="xray">X‑Ray & Pins</button>
+    <button data-tab="notes">Notes</button>
+  </div>
+
+  <section id="tab-overview" class="tab active">
+    <img id="vImage" alt="" class="hero">
+    <p id="vNotes" class="notes"></p>
+  </section>
+
+  <section id="tab-xray" class="tab">
+    <div class="xray-wrap">
+      <img id="xrayImg" alt="X‑ray image (you can upload your own)" class="hero">
+      <div id="pinLayer" class="pin-layer" aria-hidden="true"></div>
+      <div class="legend">
+        <span class="pin pin-ammo" title="Ammo"></span> Ammo
+        <span class="pin pin-weak" title="Weak point"></span> Weak
+        <span class="pin pin-crew" title="Crew/Gunner"></span> Crew
+      </div>
+    </div>
+    <div class="xray-actions">
+      <label class="file">
+        <input id="imgFile" type="file" accept="image/*" hidden>
+        <span class="button">Upload image</span>
+      </label>
+      <select id="pinType">
+        <option value="ammo">Ammo</option>
+        <option value="weak">Weak point</option>
+        <option value="crew">Crew/Gunner</option>
+      </select>
+      <button id="addPin">Add pin</button>
+      <button id="clearPins" class="ghost danger">Clear pins</button>
+      <span class="muted">Tip: click Add, then click the image to drop a pin. Pins are saved locally per tank.</span>
+    </div>
+  </section>
+
+  <section id="tab-notes" class="tab">
+    <textarea id="userNotes" rows="6" placeholder="Your personal notes for this tank…"></textarea>
+    <div class="row">
+      <button id="saveNotes">Save notes</button>
+      <span id="saveStatus" class="muted"></span>
+    </div>
+  </section>
+</div>
+
+<footer class="status">
+  <span id="count">0 tanks</span>
+</footer>
+
+<script>
+window.__SEED__ = [{"id": "us_m1", "name": "M1 Abrams", "nation": "USA", "type": "Main Battle Tank", "rank": "VII", "br": {"AB": 10.7, "RB": 10.7, "SB": 10.7}, "wiki": "https://wiki.warthunder.com/M1_Abrams", "img": "assets/xray_placeholder.png", "notes": "Composite armour, 105 mm M68 gun, strong mobility. Protect the LFP. (Placeholder text.)"}, {"id": "de_leo2a4", "name": "Leopard 2A4", "nation": "Germany", "type": "Main Battle Tank", "rank": "VII", "br": {"AB": 10.0, "RB": 10.0, "SB": 10.0}, "wiki": "https://wiki.warthunder.com/Leopard_2A4", "img": "assets/xray_placeholder.png", "notes": "Great gun handling and mobility; beware turret cheeks. (Placeholder text.)"}, {"id": "ru_t80u", "name": "T-80U", "nation": "USSR", "type": "Main Battle Tank", "rank": "VII", "br": {"AB": 10.7, "RB": 10.7, "SB": 10.7}, "wiki": "https://wiki.warthunder.com/T-80U", "img": "assets/xray_placeholder.png", "notes": "Kontakt-5, good acceleration; careful peek angles. (Placeholder text.)"}, {"id": "uk_challenger2", "name": "Challenger 2", "nation": "Britain", "type": "Main Battle Tank", "rank": "VII", "br": {"AB": 11.0, "RB": 11.0, "SB": 11.0}, "wiki": "https://wiki.warthunder.com/Challenger_2", "img": "assets/xray_placeholder.png", "notes": "Excellent turret stabilisation; watch LFP and sides. (Placeholder text.)"}, {"id": "jp_type90", "name": "Type 90", "nation": "Japan", "type": "Main Battle Tank", "rank": "VII", "br": {"AB": 11.0, "RB": 11.0, "SB": 11.0}, "wiki": "https://wiki.warthunder.com/Type_90", "img": "assets/xray_placeholder.png", "notes": "Autoloader; fast, great gun depression; fragile side armour. (Placeholder text.)"}, {"id": "us_m4a3e2", "name": "M4A3E2 Jumbo", "nation": "USA", "type": "Heavy Tank", "rank": "III", "br": {"AB": 5.3, "RB": 5.3, "SB": 5.3}, "wiki": "https://wiki.warthunder.com/M4A3E2", "img": "assets/xray_placeholder.png", "notes": "Strong frontal armour; slow; flank-vulnerable. (Placeholder text.)"}, {"id": "de_panther_d", "name": "Panther D", "nation": "Germany", "type": "Medium Tank", "rank": "IV", "br": {"AB": 5.3, "RB": 5.3, "SB": 5.3}, "wiki": "https://wiki.warthunder.com/Panther_D", "img": "assets/xray_placeholder.png", "notes": "Excellent long-range gun; weak turret sides. (Placeholder text.)"}, {"id": "ru_t34_85", "name": "T-34-85", "nation": "USSR", "type": "Medium Tank", "rank": "III", "br": {"AB": 5.3, "RB": 5.3, "SB": 5.3}, "wiki": "https://wiki.warthunder.com/T-34-85_(D-5T)", "img": "assets/xray_placeholder.png", "notes": "Fast reload; angle hull; decent mobility. (Placeholder text.)"}, {"id": "uk_centurion_mk3", "name": "Centurion Mk 3", "nation": "Britain", "type": "Medium Tank", "rank": "V", "br": {"AB": 6.7, "RB": 6.7, "SB": 6.7}, "wiki": "https://wiki.warthunder.com/Centurion_Mk_3", "img": "assets/xray_placeholder.png", "notes": "Stabiliser advantage; hull-down when possible. (Placeholder text.)"}, {"id": "jp_chi_to", "name": "Chi-To Late", "nation": "Japan", "type": "Medium Tank", "rank": "III", "br": {"AB": 4.7, "RB": 4.7, "SB": 4.7}, "wiki": "https://wiki.warthunder.com/Type_4_Chi-To_late", "img": "assets/xray_placeholder.png", "notes": "Good gun & pen; mindful of hull armour. (Placeholder text.)"}];
+</script>
+<script src="app.js" type="module"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
